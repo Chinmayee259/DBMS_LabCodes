@@ -1,0 +1,26 @@
+use bankDB
+
+db.bank.insertMany([
+  { cust_id: 1, cust_name: "Atul", branch: "Nashik", balance: 50000 },
+  { cust_id: 2, cust_name: "Riya", branch: "Pune", balance: 75000 },
+  { cust_id: 3, cust_name: "Kunal", branch: "Mumbai", balance: 60000 },
+  { cust_id: 4, cust_name: "Sneha", branch: "Pune", balance: 45000 },
+  { cust_id: 5, cust_name: "Aditya", branch: "Nashik", balance: 30000 },
+  { cust_id: 6, cust_name: "Raj", branch: "Mumbai", balance: 90000 }
+])
+
+var mapFunction = function() {
+    emit(this.branch, this.balance);
+};
+
+var reduceFunction = function(key, values) {
+    return Array.sum(values);
+};
+
+db.bank.mapReduce(
+    mapFunction,
+    reduceFunction,
+    { out: "branch_balance" }
+);
+
+db.branch_balance.find().pretty();

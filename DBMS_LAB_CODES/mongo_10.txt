@@ -1,0 +1,27 @@
+use collegeDB
+
+db.student.insertMany([
+  { stud_id: 1, stud_name: "Atul", dept: "Computer", marks: 75 },
+  { stud_id: 2, stud_name: "Riya", dept: "Mechanical", marks: 45 },
+  { stud_id: 3, stud_name: "Kunal", dept: "Civil", marks: 60 },
+  { stud_id: 4, stud_name: "Sneha", dept: "Computer", marks: 85 },
+  { stud_id: 5, stud_name: "Aditya", dept: "Chemical", marks: 25 },
+  { stud_id: 6, stud_name: "Raj", dept: "Civil", marks: 40 },
+  { stud_id: 7, stud_name: "Amit", dept: "Chemical", marks: 28 }
+])
+
+db.student.find({ marks: { $gt: 50 } })
+
+db.student.find({ marks: { $gte: 50, $lte: 80 } })
+
+db.student.find({ dept: "Computer", marks: { $gt: 60 } })
+
+db.student.updateMany(
+  { dept: "Civil" },
+  { $set: { marks: 30 } }
+)
+
+db.student.deleteMany({
+  dept: "Chemical",
+  marks: { $lt: 30 }
+})

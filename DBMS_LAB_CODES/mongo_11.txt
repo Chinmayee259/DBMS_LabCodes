@@ -1,0 +1,25 @@
+db.employee.insertMany([
+  { emp_id: 1, emp_name: "Amit", dept: "HR", salary: 55000, joining_date: new Date("2023-04-12") },
+  { emp_id: 2, emp_name: "Neha", dept: "Admin", salary: 48000, joining_date: new Date("2024-02-15") },
+  { emp_id: 3, emp_name: "Ravi", dept: "IT", salary: 80000, joining_date: new Date("2022-12-05") },
+  { emp_id: 4, emp_name: "Sneha", dept: "HR", salary: 62000, joining_date: new Date("2023-10-10") },
+  { emp_id: 5, emp_name: "Rajesh", dept: "Admin", salary: 70000, joining_date: new Date("2024-06-01") }
+])
+
+db.employee.find({ salary: { $gt: 50000 } })
+
+db.employee.find({ salary: { $gte: 50000, $lte: 80000 } })
+
+db.employee.find({ dept: "HR", salary: { $gt: 60000 } })
+
+db.employee.updateMany(
+  { dept: "Admin" },
+  { $mul: { salary: 1.05 }}
+)
+
+db.employee.deleteMany({
+  dept: "HR",
+  joining_date: { $lt: new Date("2025-01-01") }
+})
+
+db.employee.find()

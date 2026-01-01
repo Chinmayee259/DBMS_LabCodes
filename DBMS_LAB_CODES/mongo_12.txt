@@ -1,0 +1,36 @@
+use myDB
+
+db.sales.insertOne({ customerName: "Ravi", product: "Mobile", category: "Electronics", quantity: 2, price: 15000, date: new Date("2024-03-10"), city: "Mumbai", paymentMode: "UPI" })
+db.sales.insertOne({ customerName: "Sneha", product: "Shoes", category: "Fashion", quantity: 1, price: 3000, date: new Date("2024-03-12"), city: "Pune", paymentMode: "Cash" })
+db.sales.insertOne({ customerName: "Amit", product: "Laptop", category: "Electronics", quantity: 1, price: 60000, date: new Date("2024-03-15"), city: "Nashik", paymentMode: "Card" })
+db.sales.insertOne({ customerName: "Priya", product: "T-Shirt", category: "Fashion", quantity: 3, price: 1500, date: new Date("2024-03-18"), city: "Mumbai", paymentMode: "UPI" })
+db.sales.insertOne({ customerName: "Karan", product: "Refrigerator", category: "Electronics", quantity: 1, price: 25000, date: new Date("2024-03-20"), city: "Pune", paymentMode: "Card" })
+db.sales.insertOne({ customerName: "Neha", product: "Watch", category: "Accessories", quantity: 2, price: 4000, date: new Date("2024-03-22"), city: "Nashik", paymentMode: "UPI" })
+db.sales.insertOne({ customerName: "Rohit", product: "Mobile", category: "Electronics", quantity: 1, price: 12000, date: new Date("2024-03-25"), city: "Mumbai", paymentMode: "Cash" })
+db.sales.insertOne({ customerName: "Pooja", product: "Shoes", category: "Fashion", quantity: 2, price: 3500, date: new Date("2024-03-28"), city: "Pune", paymentMode: "Card" })
+db.sales.insertOne({ customerName: "Ajay", product: "Watch", category: "Accessories", quantity: 1, price: 2000, date: new Date("2024-03-30"), city: "Nashik", paymentMode: "Cash" })
+db.sales.insertOne({ customerName: "Komal", product: "Laptop", category: "Electronics", quantity: 1, price: 55000, date: new Date("2024-03-31"), city: "Pune", paymentMode: "UPI" })
+
+db.sales.aggregate([
+  { $group: { _id: "$category", totalRevenue: { $sum: { $multiply: ["$quantity", "$price"] } } } }
+])
+
+db.sales.aggregate([
+  { $group: { _id: "$city", averageOrderValue: { $avg: { $multiply: ["$quantity", "$price"] } } } }
+])
+
+db.sales.aggregate([
+  { $group: { _id: "$product", totalRevenue: { $sum: { $multiply: ["$quantity", "$price"] } } } },
+  { $sort: { totalRevenue: -1 } },
+  { $limit: 3 }
+])
+
+db.sales.aggregate([
+  { $group: { _id: "$paymentMode", totalOrders: { $sum: 1 } } }
+])
+
+db.sales.createIndex({ product: 1 })
+db.sales.createIndex({ city: 1 })
+db.sales.createIndex({ paymentMode: 1 })
+
+db.sales.getIndexes()

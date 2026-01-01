@@ -1,0 +1,25 @@
+use library
+
+db.books.insertOne({ book_id: 1, title: "DBMS Fundamentals", author: "Raghu", type: "Education" })
+db.books.insertOne({ book_id: 2, title: "Let Us C", author: "Yashwant Kanetkar", type: "Education" })
+db.books.insertOne({ book_id: 3, title: "The Silent Patient", author: "Alex Michaelides", type: "Novel" })
+db.books.insertOne({ book_id: 4, title: "Harry Potter", author: "J.K. Rowling", type: "Fantasy" })
+db.books.insertOne({ book_id: 5, title: "The Hobbit", author: "J.R.R. Tolkien", type: "Fantasy" })
+db.books.insertOne({ book_id: 6, title: "Rich Dad Poor Dad", author: "Robert Kiyosaki", type: "Self-Help" })
+db.books.insertOne({ book_id: 7, title: "Think and Grow Rich", author: "Napoleon Hill", type: "Self-Help" })
+
+var mapFunction = function() {
+    emit(this.type, 1);
+};
+
+var reduceFunction = function(key, values) {
+    return Array.sum(values);
+};
+
+db.books.mapReduce(
+    mapFunction,
+    reduceFunction,
+    { out: "book_type_count" }
+);
+
+db.book_type_count.find().pretty();
